@@ -18,14 +18,15 @@ h1,h2{
   text-shadow:0 0 10px #ff367e,0 0 25px #ff367e;
 }
 h1{font-size:clamp(2.2rem,7vw,3.5rem)}
-p{line-height:1.8;margin:12px auto;max-width:650px;color:#f8dce8}
+p{line-height:1.8;margin:12px auto;max-width:650px;color:#f8dce8;}
 button{
   border:1px solid #ff8db5;padding:13px 25px;border-radius:30px;
   background:linear-gradient(135deg,#d52c70,#85245e);
   color:white;font-size:15px;cursor:pointer;margin:10px;
   box-shadow:0 0 12px #ff347b55;transition:.2s;
 }
-button:hover{box-shadow:0 0 22px #ff347b;transform:scale(1.04)}
+button:hover{box-shadow:0 0 22px #ff347b;transform:scale(1.04);}
+button:disabled{opacity:.5;cursor:not-allowed;}
 
 .page{
   display:none;
@@ -43,7 +44,7 @@ button:hover{box-shadow:0 0 22px #ff347b;transform:scale(1.04)}
   to{opacity:1;transform:translateY(0)}
 }
 
-.card,.question,.photo-card,.gift-box{
+.card,.question,.photo-card,.gift-box,.game-card{
   max-width:700px;width:100%;margin:18px auto;padding:25px 20px;
   background:rgba(35,20,34,.92);
   border:1px solid rgba(255,105,160,.35);
@@ -83,7 +84,6 @@ button:hover{box-shadow:0 0 22px #ff347b;transform:scale(1.04)}
   align-items:center;gap:10px;flex-wrap:wrap;
 }
 .back-btn{background:#392033;border-color:#8b4668}
-.page-count{color:#ff9abd;font-size:13px;margin-top:15px}
 
 .special-final h1{
   color:white;font-size:clamp(38px,9vw,65px);
@@ -96,14 +96,83 @@ button:hover{box-shadow:0 0 22px #ff347b;transform:scale(1.04)}
   to{text-shadow:0 0 10px white,0 0 25px #ff1680,0 0 55px #ff1680,0 0 80px #ff1680}
 }
 
-#snow{position:fixed;inset:0;pointer-events:none;z-index:10}
-.page>*{position:relative;z-index:1}
-#snow{z-index:10}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:10;}
+.page>*{position:relative;z-index:1;}
+
+/* LOVE ARCADE */
+
+.game-card{max-width:650px;overflow:hidden;}
+.game-card h2{font-size:23px}
+.game-status{color:#ffb5d0;font-weight:bold;margin:12px;min-height:25px;}
+.game-area{
+  position:relative;width:100%;height:300px;overflow:hidden;border:1px solid #ff75a8;
+  border-radius:18px;background:radial-gradient(circle,#51203d,#1b1020);
+  margin:15px auto;touch-action:manipulation;
+}
+
+.floating-heart{
+  position:absolute;border:0;background:none;padding:0;margin:0;font-size:32px;
+  box-shadow:none;animation:heartFloat 2s ease-in-out infinite alternate;
+  cursor:pointer;z-index:2;
+}
+
+.floating-heart:hover{transform:scale(1.3);box-shadow:none;}
+
+@keyframes heartFloat{
+  from{transform:translateY(8px) rotate(-12deg) scale(.9)}
+  to{transform:translateY(-8px) rotate(12deg) scale(1.2)}
+}
+
+.heart-pop{
+  position:absolute;pointer-events:none;font-size:25px;
+  animation:popUp .7s ease-out forwards;z-index:3;
+}
+
+@keyframes popUp{
+  0%{opacity:1;transform:scale(.5) translateY(0)}
+  100%{opacity:0;transform:scale(1.8) translateY(-65px)}
+}
+
+.game-stats{
+  display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;
+  color:#ffb5d0;font-weight:bold;margin:12px 0;
+}
+
+.secret-heart{
+  font-size:38px;display:inline-block;cursor:pointer;margin:12px;
+  transition:.3s;animation:beat 1s infinite;background:none;border:0;box-shadow:none;
+}
+
+.secret-heart:hover{transform:scale(1.4);box-shadow:none;}
+
+.secret-message{
+  display:none;psdding:18px;margin-top:15px;border-radius:15px;
+  background:#4b1d39;border:1px solid #ff75a8;animation:pageIn .6s ease;
+}
+
+.memory-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:20px auto;
+}
+
+.memory-card{
+  height:75px;border-radius:14px;border:1px solid #ff85b3;
+  background:linear-gradient(135deg,#8524e,#3c1833);font-size:28px;
+  display:flex;justify-content:center;align-items:center;cursor:pointer;
+  margin:0;padding:0;box-shadow:0 0 10px #ff347b33;transition:.25s;
+}
+
+.memory-card.flipped{background:#58213f;transform:rotateY(180deg);}
+
+.memory-card.matched{background:#73365a;opacity:.65;cursor:default;}
+
+.compliment{color:#ffacd0;font-style:italic;min-height:28px;margin:12px auto;}
 
 @media(max-width:480px){
   .page{padding:45px 14px 25px}
-  .card,.question{padding:20px 15px}
+  .card,.question,.game-card{padding:20px 15px}
   .photo-card img{height:220px}
+  .game-area{height:270px}
+  .memory-card{height:65px;font-size:25px}
 }
 </style>
 </head>
@@ -254,8 +323,31 @@ button:hover{box-shadow:0 0 22px #ff347b;transform:scale(1.04)}
   </div>
 </section>
 
-<!-- PAGE 7: GIFT -->
+<!-- PAGE 7: LOVE ARCADE -->
 <section class="page">
+  <div class="heart">💗</div>
+  <h1>Love Arcade 🎮</h1>
+  <p>Okay madam jii, enough reading. Ab thoda game ho jaaye! 🤭</p>
+  <p>Let's see kitni talented ho aap. Zyada attitude mat dikhana! 😂</p>
+
+  <!-- GAME 1 -->
+  <div class="game-card">
+    <h2>1. Catch the Hearts 💕</h2>
+    <p>15 seconds mein 10 hearts pakdo. Dekhte hain kitni fast ho! 😏</p>
+
+    <div class="game-stats">
+      <span>❤️ Score: <span id="heartScore">0</span>/10</span>
+      <span>⏱️ Time: <span id="heartTime">15</span>s</span>
+    </div>
+
+    <div class="game-area" id="heartArea">
+      <p id="heartStartText">Ready, Madam jii? 😏</p>
+    </div>
+
+    <div class="game-status" id="heartStatus">Chalo madam jii, hearts pakdo! 💗</div>
+    <div class="compliment" id="heartCompliment"></div>
+      <button onclick="startHeartGame()">Start Game ❤️</button>
+  </div>
   <h2>Wait... there's one more thing 🎁</h2>
   <p>Madam Jii, tumhare liye ek chhota sa hidden gift hai.</p>
 
