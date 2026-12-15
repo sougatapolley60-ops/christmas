@@ -213,8 +213,8 @@ background:radial-gradient(circle,#51203d,#1b1020);
   <p>Itna easily thodi milega. I actually made something for you. 🤭</p>
   <p style="font-size:13px">P.S. Don't judge my website-making skills okay 😭</p>
   <div class="navigation">
-    <button onclick="nextPage()"> Open your surprise ❤️ → </button>
   </div>
+    <button onclick="showPage(1)"> Open your surprise ❤️ → </button>
 </section>
 
 <!-- PAGE 2: LETTER -->
@@ -464,21 +464,12 @@ background:radial-gradient(circle,#51203d,#1b1020);
 /* PAGE-BY-PAGE NAVIGATION */
 
 const pages = document.querySelectorAll(".page");
-let currentPage = 0;
 
 function showPage(index) {
-  pages[currentPage].classList.remove("active");
-  currentPage = Math.max(0, Math.min(index, pages.length - 1));
-  pages[currentPage].classList.add("active");
+  pages.forEach(page =>
+page.classList.remove("active"));
+  pages[index].classList.add("active");
   window.scrollTo({top: 0, behavior: "smooth"});
-}
-
-function nextPage() {
-  if (currentPage < pages.length - 1) showPage(currentPage + 1);
-}
-
-function prevPage() {
-  if (currentPage > 0) showPage(currentPage - 1);
 }
 
 /* QUESTION ANSWERS */
