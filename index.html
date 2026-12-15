@@ -348,6 +348,56 @@ button:disabled{opacity:.5;cursor:not-allowed;}
     <div class="compliment" id="heartCompliment"></div>
       <button onclick="startHeartGame()">Start Game ❤️</button>
   </div>
+
+  <!-- GAME 2 -->
+  <div class="game-card">
+    <h2>2. Unlock the Secret 💌</h2>
+    <p>Teen hidden hearts dhoondho aur apna secret message unlock karo!</p>
+
+    <div id="secretHeartArea">
+      <button class ="secret-heart" onclick="findSecretHeart(this)">💗</button>
+      <button class ="secret-heart" onclick="findSecretHeart(this)">💗</button>
+      <button class ="secret-heart" onclick="findSecretHeart(this)">💗</button>
+    </div>
+
+    <div class="game-status" id="secretStatus">Chalo dekhein kitni smart ho! 👀</div>
+    <div class="compliment" id="secretCompliment"></div>
+    <div class="secret-message" id="secretMessage">
+      <h2>Secret unlocked! ❤️</h2>
+      <p>Madam jii, here's your secret message...</p>
+      <p>Tumhari smile aur tumhari random baatein genuinely din ko better bana deti hain. Aur haan, itni easily meri tareef sunke bhaav mat khana. 🤭</p>
+      <p>You're a wonderful person. Never forget that! 💕</p>
+    </div>
+
+    <button onclick="resetSecretGame()">Play Again 🔄️</button>
+  </div>
+
+  <!-- GAME 3 -->
+  <div class="game-card">
+    <h2>3. Find Matching Hearts 🧠</h2>
+    <p>Matching hearts find karo. Dekhte hain memory kitni achhi hai! 😂</p>
+
+    <div class="game-stats">
+      <span>🎯 Moves: <span id="memoryMoves">0</span></span>
+      <span>💖 Pairs: <span id="memoryPairs">0</span>/4</span>
+    </div>
+
+    <div class="memory-grid" id="memoryGrid"></div>
+
+    <div class="game-status" id="memoryStatus">Chalo madam jii, dimaag Lagao! 😏</div>
+    <div class="compliment" id="memoryCompliment"></div>
+
+    <button onclick="startMemoryGame()">Restart Game 🔄️</button>
+  </div>
+
+  <div class="navigation">
+    <button class="back-btn" onclick="prevPage()">← Back</button>
+    <button onclick="nextPage()">Collect your gift 🎁 →</button>
+  </div>
+</section>
+
+<!-- PAGE 8: GIFT -->
+<section class="page">    
   <h2>Wait... there's one more thing 🎁</h2>
   <p>Madam Jii, tumhare liye ek chhota sa hidden gift hai.</p>
 
@@ -371,7 +421,7 @@ button:disabled{opacity:.5;cursor:not-allowed;}
   </div>
 </section>
 
-<!-- PAGE 8: FINAL -->
+<!-- PAGE 9: FINAL -->
 <section class="page special-final">
   <div class="heart">❤️</div>
   <h1>YOU'RE SPECIAL</h1>
@@ -447,6 +497,347 @@ function showGift() {
   gift.scrollIntoView({behavior: "smooth", block: "center"});
 }
 
+/* RANDOM COMPLIMENT HELPER */
+
+function randomLine(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+/* GAME 1: CATCH THE HEARTS */
+
+let heartScore = 0;
+let heartTime = 15;
+let heartTimer = null;
+let heartSpawner = null;
+let heartGameRunning = false;
+
+const heartCompliments = [
+  "Areyyy wahhh, madam jii! Aaj toh kamaal kar diya! 😭❤️",
+  "Itni speed? Kya baat hai, training leke aayi ho kya? 🤭",
+  "Ohooo, dil jeetna toh pehle se aata tha, ab hearts bhi collect kar rahi ho! 😂",
+  "Bas bas, itna bhi talented mat bano! 😏",
+  "Ek aur pakdo madam jii, haarna allowed nahi hai! 😂",
+  "Wahhh! Aaj toh full form mein ho aap! 💗",
+  "Madam jii, thoda reham karo in hearts pe! 😭"
+];
+
+function startHeartGame() {
+  clearInterval(heartTimer);
+  clearInterval(heartSpawner);
+
+  const area =
+document.getElementById("heartArea");
+  area.innerHTML = "";
+
+  heartScore = 0;
+  heartTime = 15;
+  heartGameRunning = true;
+
+document.getElementById("heartScore").textContent = 0;
+
+document.getElementById("heartTime").textContent = 15;
+
+document.getElementById("heartStatus").textContent = "Shuru karo madam jii! Pakdo pakdo! 💕";
+
+document.getElementById("heartCompliment").textContent = "";
+
+  spawnFloatingHeart();
+
+  heartSpawner = setInterval(() => {
+    if(heartGameRunning)
+spawnFloatingHeart();
+  },650);
+
+  heartTimer = setInterval(() => {
+    heartTime--;
+
+document.getElementById("heartTime").textContent = heartTime;
+
+    if(heartTime <= 0) endHeartGame(false);
+  },1000);
+}
+
+function spawnFloatingHeart() {
+  if(!heartGameRunning) return;
+
+  const area =
+document.getElementById("heartArea");
+  const heart =
+document.createElement("button");
+
+  heart.className = "floating-heart";
+  heart.textContent =
+randomLine(["❤️","💗","💖","💕","💘"]);
+
+  const maxX = Math.max(0,area.clientWidth - 45);
+  const maxY = Math.max(0,area.clientHeight - 50);
+
+  heart.style.left = Math.random() * maxX + "px";
+  heart.style.top = Math.random() * maxY + "px";
+
+  heart.addEventListener("click",() => {
+    if(!heartGameRunning) return;
+
+    heartScore++;
+
+document.getElementById("heartScore").textContent = heartScore;
+
+    const pop = 
+document.createElement("div");
+    pop.className = "heart-pop";
+    pop.textContent = "💖";
+    pop.style.left = heart.style.left;
+    pop.style.top = heart.style.top;
+    area.appendChild(pop);
+
+    setTimeout(() => pop.remove(),700);
+    heart.remove();
+
+    if(heartScore % 2 === 0) {
+
+document.getElementById("heartcompliment").textContent =
+  randomLine(heartCompliments);
+    }
+
+    if(heartScore >= 10) endHeartGame(true);
+  });
+
+  area.appendChild(heart);
+
+  setTimeout(() => {
+    if(heart.isConnected) heart.remove();
+  },1800);
+}
+
+function endHeartGame(won) {
+  heartGameRunning = false;
+  clearInterval(heartTimer);
+  clearInterval(heartSpawner);
+
+  const area =
+document.getElementById("heartArea");
+
+  if(won) {
+    area.innerHTML =
+      '<div
+style="padding-top:90px;font-size:35px">🎉💖
+🎉</div>';
+
+document.getElementById("heartStatus").textContent =
+  "YOU WON!! 10 hearts collected!";
+
+
+document.getElementbyId("heartCompliment").textContent =
+  "Ohooooo! Madam jii ne toh dil hi jeet liya! 🏆❤️";
+  } else {
+    area.innerHTML =
+      '<div
+style="padding-top:90px;font-size:35px">⏰💗
+</div>';
+
+
+document.getElementById("heartStatus").textContent =
+  "Time's up! You caught " + heartScore + " hearts!";
+
+
+document.getElementById("heartCompliment").textContent =
+  "Koi nahi madam jii, agli baar pakka jeetogi! 😂❤️";
+  }
+}
+
+/* GAME 2: UNLOCK THE SECRET */
+
+let secretFound = 0;
+
+const secretCompliments = [
+  "Arre wah, ek dil mil gaya! Nazar toh tez hai aapki! 👀",
+  "Do mil gaye! Madam jii, aaj toh luck bhi saath hai! 🤭",
+  "Teeno mil gaye! Ab toh secret kholna padega! ❤️"
+];
+
+function findSecretHeart(button) {
+  if(button.dataset.found === "yes") return;
+
+  button.dataset.found = "yes";
+  button.textContent = "💝";
+  button.style.opacity = ".45";
+  button.style.cursor = "default";
+
+  secretFound++;
+
+
+document.getElementById("secretStatus").textcontent =
+  secretFound + " out of 3 hearts found!";
+
+
+document.getElementById("secretcompliment").textcontent =
+  secretCompliments[secretFound - 1];
+
+  if(secretFound === 3) {
+
+document.getElementById("secretStatus").textContent =
+  "All hearts found! Secret unlocked! 🎉";
+
+
+document.getElementById("secretCompliment").textContent =
+  "Madam jii, secret bhi unlock kar liya? Ab zyada bhaav mat khana! 🤭";
+
+
+document.getElementById("secretMessage").style.display = "block";
+  }
+}
+
+function resetSecretGame() {
+  secretFound = 0;
+
+
+document.querySelectorAll("#secretHeartArea . secret-heart")
+  .forEach(button => {
+    button.dataset.found = "no";
+    button.textContent = "💗";
+    button.style.opacity = "1";
+    button.style.cursor = "pointer";
+  });
+
+
+document.getElementById("secretStatus").textContent =
+  "Chalo dekhein kitni smart ho! 👀";
+
+
+document.getElementById("secretCompliment").textContent = "";
+
+
+document.getElementById("secretMessage").style.display = "none";
+}
+
+/* GAME 3: MEMORY MATCH */
+
+const memorySymbols = ["❤️","💗","💖","💕"];
+
+const memoryCompliments = [
+  "Wah madam jii, yaad-dasht toh zabardast hai! 😭",
+  "Galat ho gaya? Koi nahi, dimaag pe zyada zor mat do. 😂",
+  "Ohooo, perfect match! Aaj toh full form mein ho! 💗",
+  "Aapko toh sab yaad rehta hai, bas meri baatien yaad rakhna mat bhoolna. 🤭",
+  "Ek aur pair mil gaya! Shabaash madam jii! ❤️",
+  "Kya baat hai! Itni achhi memory ka raaz kya hai? 👀"
+];
+
+let memoryCards = [];
+let flippedCards = [];
+let memoryMoves = 0;
+let memoryPairs = 0;
+let memoryLocked = false;
+let memoryTimeout = null;
+
+function startMemoryGame() {
+  clearTimeout(memoryTimeout);
+
+  const grid =
+document.getElementById("memoryGrid");
+  const symbols =
+[...memorySymbols,...memorySymbols];
+
+  symbols.sort(() => Math.random() - 0.5);
+
+  memoryCards = symbols;
+  flippedCards = [];
+  memoryMoves = 0;
+  memoryPairs = 0;
+  memoryLocked = false;
+
+
+document.getElementById("memoryMoves").textContent = 0;
+
+document.getElementById("memoryPairs").textContent = 0;
+
+document.getElementById("memoryStatus").textContent = "Chalo madam jii, matching dhoondho! 💗";
+
+document.getElementById("memoryCompliment").textContent = "";
+
+  grid.innerHTML = "";
+
+  symbols.forEach((symbol,index) => {
+    const card =
+document.createElement("button");
+    card.className = "memory-card";
+    card.textContent = "?";
+    card.dataset.index = index;
+
+    card.addEventListener("click",() => flipMemoryCard(card,index));
+
+    grid.appendChild(card);
+  });
+}
+
+function flipMemoryCard(card,index) {
+  if(memoryLocked) return;
+
+  if(
+    card.classList.contains("flipped") ||
+    card.classList.contains("matched")
+  ) return;
+
+  card.textContent = memoryCards[index];
+  card.classList.add("flipped");
+
+  flippedCards.push({card,index});
+
+  if(flippedCards.length === 2) {
+    memoryMoves++;
+
+document.getElementById("memoryMoves").textContent = memoryMoves;
+
+    const first = flippedCards[0];
+    const second = flippedCards[1];
+
+    if(memoryCards[first.index] ===
+memoryCards[second.index]) {
+      first.card.classList.add("matched");
+      second.card.classList.add("matched");
+
+      flippedCards = [];
+      memoryPairs++;
+
+
+document.getElementById("memoryPairs").textContent = memoryPairs;
+
+
+document.getElementById("memoryCompliment").textContent =
+  randomLine(memoryCompliments);
+
+      if(memoryPairs === 4) {
+
+document.getElementById("memoryStatus").textContent =
+  "YOU WON! All pairs matched! 🎉";
+
+
+document.getElementById("memoryCompliment").textContent =
+  "Arreee wahhh! Memory queen nikli aap toh! 👑❤️";
+      }
+    } else {
+      memoryLocked = true;
+
+
+document.getElementById("memoryCompliment").textContent =
+  "Areyyy, match nahi hua! Ek baar aur try karo madam jii! 😂";
+
+      memoryTimeout = setTimeout(() => {
+        first.card.textContent = "?";
+        second.card.textContent = "?";
+
+        
+first.card.classList.remove("flipped");
+
+second.card.classList.remove("flipped");
+
+        flippedCards = [];
+        memoryLocked = false;
+      },850);
+    }
+  }
+}
+
 /* CHRISTMAS SNOW */
 
 const canvas = document.getElementById("snow");
@@ -488,7 +879,11 @@ function drawSnow() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 drawSnow();
-</script>
 
+/* START MEMORY GAME */
+
+startMemoryGame();
+
+</script>
 </body>
 </html>
