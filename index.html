@@ -7,25 +7,33 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 body{
   font-family:"Trebuchet MS",sans-serif;
   background:radial-gradient(circle at top,#351326,#160d1b 50%,#08060c);
   color:#ffe8f0;text-align:center;overflow-x:hidden;
   min-height:100vh;
 }
+  
 h1,h2{
   color:#ff9abd;margin-bottom:20px;
   text-shadow:0 0 10px #ff367e,0 0 25px #ff367e;
 }
+  
 h1{font-size:clamp(2.2rem,7vw,3.5rem)}
+
 p{line-height:1.8;margin:12px auto;max-width:650px;color:#f8dce8;}
+
 button{
   border:1px solid #ff8db5;padding:13px 25px;border-radius:30px;
-  background:linear-gradient(135deg,#d52c70,#85245e);
+  
+background:linear-gradient(135deg,#d52c70,#85245e);
   color:white;font-size:15px;cursor:pointer;margin:10px;
   box-shadow:0 0 12px #ff347b55;transition:.2s;
 }
+
 button:hover{box-shadow:0 0 22px #ff347b;transform:scale(1.04);}
+
 button:disabled{opacity:.5;cursor:not-allowed;}
 
 .page{
@@ -37,6 +45,7 @@ button:disabled{opacity:.5;cursor:not-allowed;}
   align-items:center;
   animation:pageIn .6s ease;
 }
+
 .page.active{display:flex}
 
 @keyframes pageIn{
@@ -51,22 +60,28 @@ button:disabled{opacity:.5;cursor:not-allowed;}
   border-radius:22px;
   box-shadow:0 0 18px rgba(255,50,120,.13);
 }
+
 .heart{
   color:#ff5c9b;font-size:35px;
   animation:beat 1s infinite;text-shadow:0 0 20px #ff347b;
 }
+
 @keyframes beat{50%{transform:scale(1.3)}}
 
 .gallery{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ 
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
   gap:16px;max-width:850px;width:100%;margin:20px auto;
 }
+
 .photo-card{padding:12px;transform:rotate(-1deg)}
 .photo-card:nth-child(even){transform:rotate(1deg)}
+
 .photo-card img{
   width:100%;height:250px;object-fit:cover;border-radius:12px;
 }
+
 .photo-card p{font-size:14px;color:#ff9fc2;font-style:italic}
 
 .button-area{
@@ -74,7 +89,9 @@ button:disabled{opacity:.5;cursor:not-allowed;}
   display:flex;justify-content:center;align-items:center;
   gap:12px;overflow:hidden;
 }
+
 .no-btn{position:relative;z-index:2;touch-action:manipulation}
+
 .answer{color:#ff9fc2;font-weight:bold;min-height:25px;margin-top:12px}
 
 .gift-box{display:none;animation:pageIn .7s ease}
@@ -83,12 +100,14 @@ button:disabled{opacity:.5;cursor:not-allowed;}
   margin-top:30px;display:flex;justify-content:center;
   align-items:center;gap:10px;flex-wrap:wrap;
 }
+
 .back-btn{background:#392033;border-color:#8b4668}
 
 .special-final h1{
   color:white;font-size:clamp(38px,9vw,65px);
   animation:specialGlow 2s ease-in-out infinite alternate;
 }
+
 .special-final p{color:#ffb5d0;font-size:18px}
 
 @keyframes specialGlow{
@@ -97,16 +116,22 @@ button:disabled{opacity:.5;cursor:not-allowed;}
 }
 
 #snow{position:fixed;inset:0;pointer-events:none;z-index:10;}
+
 .page>*{position:relative;z-index:1;}
 
 /* LOVE ARCADE */
 
 .game-card{max-width:650px;overflow:hidden;}
+  
 .game-card h2{font-size:23px}
+
 .game-status{color:#ffb5d0;font-weight:bold;margin:12px;min-height:25px;}
+
 .game-area{
   position:relative;width:100%;height:300px;overflow:hidden;border:1px solid #ff75a8;
-  border-radius:18px;background:radial-gradient(circle,#51203d,#1b1020);
+  border-radius:18px;
+  
+background:radial-gradient(circle,#51203d,#1b1020);
   margin:15px auto;touch-action:manipulation;
 }
 
