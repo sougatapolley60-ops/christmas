@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,10 +57,24 @@ button:disabled{
   cursor:not-allowed;
 }
 
+/* MUSIC BUTTON */
+
+#musicToggle{
+  position:fixed;
+  top:15px;
+  right:12px;
+  z-index:30;
+  margin:0;
+  padding:10px 16px;
+  font-size:13px;
+  background:linear-gradient(135deg,#d52c70,#85245e);
+  box-shadow:0 0 15px #ff347b88;
+}
+
 .page{
   display:none;
   min-height:100vh;
-  padding:55px 18px 35px;
+  padding:65px 18px 35px;
   flex-direction:column;
   justify-content:center;
   align-items:center;
@@ -334,17 +349,25 @@ button:disabled{
 }
 
 @media(max-width:480px){
-  .page{padding:45px 14px 25px}
+  .page{padding:65px 14px 25px}
   .card,.question,.game-card{padding:20px 15px}
   .photo-card img{height:220px}
   .game-area{height:270px}
   .memory-card{height:65px;font-size:25px}
+  #musicToggle{top:10px;right:8px;padding:9px 13px}
 }
 </style>
 </head>
 
 <body>
 <canvas id="snow"></canvas>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" onclick="toggleMusic()">🎵 Play Music</button>
 
 <!-- PAGE 1: WELCOME -->
 <section class="page active">
@@ -416,17 +439,17 @@ button:disabled{
 
   <div class="gallery">
     <div class="photo-card">
-      <img src="photo1.jpg.jpeg" alt="Her photo 1">
+      <img src="photo1.jpg" alt="Her photo 1">
       <p>Yahan toh madam ji kuch zyada hi pretty lag rahi hain ❤️</p>
     </div>
 
     <div class="photo-card">
-      <img src="photo2.jpg.jpeg" alt="Her photo 2">
+      <img src="photo2.jpg" alt="Her photo 2">
       <p>Ek baat batao, itni cute dikhne ki permission kisne diya aapko? 😳</p>
     </div>
 
     <div class="photo-card">
-      <img src="photo3.jpg.jpeg" alt="Her photo 3">
+      <img src="photo3.jpg" alt="Her photo 3">
       <p>Okay, this one is actually my favourite... don't ask why 😍</p>
     </div>
   </div>
@@ -605,6 +628,42 @@ button:disabled{
 
 <script>
 
+/* BACKGROUND MUSIC */
+
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicToggle");
+
+music.volume = 0.35;
+
+function startMusic() {
+  if(!music.paused) return;
+
+  music.play()
+    .then(() => {
+      musicButton.textContent = "⏸ Pause Music";
+    })
+    .catch(() => {
+      musicButton.textContent = "🎵 Play Music";
+    });
+}
+
+function toggleMusic() {
+  if(music.paused) {
+    startMusic();
+  } else {
+    music.pause();
+    musicButton.textContent = "🎵 Play Music";
+  }
+}
+
+music.addEventListener("play",() => {
+  musicButton.textContent = "⏸ Pause Music";
+});
+
+music.addEventListener("pause",() => {
+  musicButton.textContent = "🎵 Play Music";
+});
+
 /* PAGE-BY-PAGE NAVIGATION */
 
 const pages = document.querySelectorAll(".page");
@@ -618,6 +677,9 @@ function showPage(index) {
 }
 
 function nextPage() {
+  // Starts music after the visitor's first tap.
+  startMusic();
+
   if(currentPage < pages.length - 1) showPage(currentPage + 1);
 }
 
